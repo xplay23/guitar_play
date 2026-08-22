@@ -1,0 +1,14 @@
+{
+  "notes": [
+    { "time": 3.0, "lane": 0 },
+    { "time": 3.5, "lane": 1 },
+    { "time": 4.0, "lane": 2 },
+    { "time": 4.5, "lane": 3 },
+    { "time": 5.0, "lane": 4 },
+    { "time": 5.6, "lane": 2 },
+    { "time": 6.0, "lane": 1 },
+    { "time": 6.5, "lane": 3 },
+    { "time": 7.0, "lane": 0 },
+    { "time": 7.5, "lane": 4 }
+  ]
+}

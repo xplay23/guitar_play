@@ -1,0 +1,20 @@
+[
+  {
+    "id": "feed",
+    "title": "Feed",
+    "artist": "Prototype Band",
+    "duration": "2:39",
+    "difficulty": 2,
+    "audioUrl": "/audio/songs/feed/Feed.wav",
+    "chartUrl": "/audio/songs/feed/notes.json"
+  },
+  {
+    "id": "refresh",
+    "title": "Refresh",
+    "artist": "The Ampers",
+    "duration": "3:35",
+    "difficulty": 3,
+    "audioUrl": "/audio/songs/refresh/Refresh.mp3",
+    "chartUrl": "/audio/songs/refresh/notes.json"
+  }
+]

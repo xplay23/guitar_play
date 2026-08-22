@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap');
+
+:root { font-family: Inter, sans-serif; color: #f8f6ff; background: #080812; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at 50% -10%, #331274 0, #0c0b1a 42%, #05050b 100%); }
+button { font: inherit; }
+.app-shell { width: min(100% - 32px, 1080px); margin: 0 auto; padding: 32px 0 24px; }
+.topbar { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+.header-actions { display: flex; align-items: end; gap: 16px; }
+.language-switcher { position: relative; }
+.language-switcher select { appearance: none; padding: 7px 25px 7px 9px; border: 1px solid #5a4d87; border-radius: 5px; color: #eae6ff; background: #171326; font: 700 12px 'Chakra Petch'; letter-spacing: .08em; cursor: pointer; }
+.language-switcher::after { content: '⌄'; position: absolute; top: 3px; right: 8px; color: #b9a8ff; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.eyebrow { margin: 0 0 3px; color: #a68cff; font: 600 12px/1 'Chakra Petch'; letter-spacing: .28em; }
+h1 { margin: 0; font: 700 clamp(28px, 5vw, 52px)/.9 'Chakra Petch'; letter-spacing: -.03em; text-shadow: 0 0 28px #754dff; }
+h2 { margin: 0; font: 700 clamp(23px, 4vw, 34px)/1 'Chakra Petch'; letter-spacing: .02em; }
+.stats { display: flex; gap: 34px; text-align: right; }
+.stats div { display: grid; }
+.stats span { color: #8e8b9d; font: 600 11px 'Chakra Petch'; letter-spacing: .15em; }
+.stats strong { font: 700 26px 'Chakra Petch'; }
+.game-frame { position: relative; overflow: hidden; border: 1px solid #423674; border-radius: 18px; background: #090812; box-shadow: 0 24px 90px #0009, 0 0 50px #5d36ff1c; }
+.menu-panel { min-height: 430px; padding: clamp(28px, 7vw, 78px); border: 1px solid #423674; border-radius: 18px; background: linear-gradient(135deg, #111025, #0a0a16 70%); box-shadow: 0 24px 90px #0009, inset 0 1px #ffffff0c; }
+.menu-intro { margin: 0 0 32px; color: #a9a5bc; font-size: 16px; }
+.menu-actions { display: grid; gap: 12px; max-width: 420px; }
+.menu-actions button, .song-card { border: 1px solid #4c416f; border-radius: 9px; color: #f8f6ff; background: #17152a; cursor: pointer; }
+.menu-actions button { padding: 17px 20px; text-align: left; font: 700 18px 'Chakra Petch'; letter-spacing: .1em; transition: transform 130ms ease, background 130ms ease; }
+.menu-actions button:hover, .song-card:hover { transform: translateX(5px); background: #211c3b; }
+.menu-actions .primary-action { border-color: #ad96ff; background: linear-gradient(110deg, #5e36d5, #902bdd); box-shadow: 0 0 28px #8c3fff44; }
+.panel-heading { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; }
+.back-button { padding: 7px 0; border: 0; color: #b9a8ff; background: transparent; font: 700 13px 'Chakra Petch'; letter-spacing: .08em; cursor: pointer; }
+.back-button:hover { color: #fff; }
+.list-panel { padding-top: clamp(28px, 5vw, 54px); }
+.song-card { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 10px; padding: 17px 20px; text-align: left; transition: transform 130ms ease, background 130ms ease; }
+.song-main { display: grid; gap: 3px; }.song-main strong { font: 700 21px 'Chakra Petch'; }.song-main small { color: #a5a1b4; }
+.song-meta { display: flex; align-items: center; gap: 20px; color: #bfb9d2; }.difficulty { color: #f7d046; font-size: 16px; }
+.settings-panel { max-width: 720px; margin: 0 auto; }.setting-row { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 18px; min-height: 58px; border-bottom: 1px solid #ffffff12; font: 700 14px 'Chakra Petch'; letter-spacing: .07em; }
+.setting-row select { padding: 8px 10px; border: 1px solid #5a4d87; border-radius: 5px; color: #eae6ff; background: #171326; font: inherit; }.setting-row input { accent-color: #9466ff; }.setting-row output { min-width: 42px; color: #b9a8ff; text-align: right; }
+.empty-state { margin: 65px 0; color: #aaa6b8; text-align: center; }.results-list { color: #d5d0e7; }.now-playing { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 10px; color: #aaa6b8; font-size: 13px; }.now-playing strong { color: #f8f6ff; }
+.canvas-host { aspect-ratio: 900 / 560; }
+.canvas-host canvas { display: block; width: 100%; height: 100%; }
+.overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; background: #070711aa; }
+.overlay.compact { background: #07071188; }
+.overlay p { margin: 0 0 20px; font: 700 clamp(24px, 5vw, 48px) 'Chakra Petch'; text-shadow: 0 0 22px #875dff; }
+.overlay button { padding: 14px 28px; border: 1px solid #ad96ff; border-radius: 7px; color: white; background: linear-gradient(135deg, #5e36d5, #902bdd); font: 700 14px 'Chakra Petch'; letter-spacing: .12em; cursor: pointer; box-shadow: 0 0 28px #8c3fff66; }
+.pause { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border: 1px solid #ffffff22; border-radius: 50%; color: white; background: #0007; cursor: pointer; }
+.touch-controls { display: none; position: absolute; inset: auto 3% 2% 3%; justify-content: space-between; }
+.touch-controls button { width: 17%; aspect-ratio: 2.3; border: 2px solid var(--lane-color); border-radius: 999px; color: white; background: color-mix(in srgb, var(--lane-color) 30%, #111); font-weight: 700; transition: transform 80ms ease, filter 80ms ease; }
+.touch-controls button:active { transform: translateY(4px) scaleY(.9); filter: brightness(1.35); }
+footer { margin-top: 16px; color: #878394; text-align: center; font-size: 13px; }
+kbd { display: inline-grid; place-items: center; width: 27px; height: 27px; margin-left: 6px; border: 1px solid #4b465e; border-radius: 5px; color: #dcd6ee; background: #171522; box-shadow: 0 2px #050508; font: 600 12px 'Chakra Petch'; }
+@media (hover: none), (max-width: 720px) { .touch-controls { display: flex; } .topbar { align-items: start; } .header-actions { gap: 10px; } .stats { gap: 14px; } .stats strong { font-size: 18px; } footer kbd { display: none; } .menu-panel { min-height: 390px; } }
+@media (max-width: 520px) { .app-shell { width: 100%; padding-top: 20px; } .topbar { padding: 0 16px; } .game-frame { border-radius: 0; border-inline: 0; } .stats div:first-child { display: none; } }
