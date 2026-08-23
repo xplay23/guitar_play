@@ -53,6 +53,10 @@ function resumeMusic() {
 function updatePlaybackTime(event: Event) {
   playbackTime.value = (event.currentTarget as HTMLAudioElement).currentTime
 }
+function durationToSeconds(duration: string) {
+  const [minutes, seconds] = duration.split(':').map(Number)
+  return Number.isFinite(minutes) && Number.isFinite(seconds) ? minutes * 60 + seconds : 0
+}
 
 function openSongs() { screen.value = 'songs' }
 async function playSong(song: Song) {
@@ -81,11 +85,32 @@ function handlePauseChange(isPaused: boolean) {
   }
   resumeMusic()
 }
+function handleGameOver(result: { score: number; combo: number }) {
+  backgroundAudio.value?.pause()
+  if (backgroundAudio.value) backgroundAudio.value.currentTime = 0
+  stopPlaybackClock()
+  playbackTime.value = 0
+  saveResult(result)
+}
+function handleGameFinished(result: { score: number; combo: number }) {
+  backgroundAudio.value?.pause()
+  stopPlaybackClock()
+  saveResult(result)
+}
+function saveResult(result: { score: number; combo: number }) {
+  if (!selectedSong.value) return
+  store.addResult({
+    songId: selectedSong.value.id,
+    score: result.score,
+    combo: result.combo,
+    playedAt: new Date().toISOString(),
+  })
+}
 </script>
 
 <template>
   <main class="app-shell">
-    <audio ref="backgroundAudio" :src="selectedSong?.audioUrl" loop preload="auto" @timeupdate="updatePlaybackTime" />
+    <audio ref="backgroundAudio" :src="selectedSong?.audioUrl" preload="auto" @timeupdate="updatePlaybackTime" />
     <header class="topbar">
       <div>
         <p class="eyebrow">{{ t('game.eyebrow') }}</p>
@@ -153,7 +178,11 @@ function handlePauseChange(isPaused: boolean) {
         :auto-start="true"
         :chart-url="selectedSong?.chartUrl"
         :playback-time="playbackTime"
+        :duration-seconds="selectedSong ? durationToSeconds(selectedSong.duration) : 0"
         @pause-change="handlePauseChange"
+        @game-over="handleGameOver"
+        @game-finished="handleGameFinished"
+        @exit="returnToMenu"
       />
       <footer>{{ t('game.controls') }} <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd></footer>
     </section>
