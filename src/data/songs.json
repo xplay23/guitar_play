@@ -16,5 +16,14 @@
     "difficulty": 3,
     "audioUrl": "/audio/songs/refresh/Refresh.mp3",
     "chartUrl": "/audio/songs/refresh/notes.json"
+  },
+  {
+    "id": "ptss",
+    "title": "Post-traumatic stress disorder",
+    "artist": "The Ampers",
+    "duration": "3:35",
+    "difficulty": 3,
+    "audioUrl": "/audio/songs/ptss/Post-traumatic stress disorder.wav",
+    "chartUrl": "/audio/songs/ptss/notes.json"
   }
 ]

@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import GameCanvas from './components/GameCanvas.vue'
+import SongEditorPage from './pages/SongEditorPage.vue'
 import songs from './data/songs.json'
 import { useGameStore } from './stores/game'
 import type { SupportedLocale } from './i18n'
@@ -17,6 +18,7 @@ const backgroundAudio = ref<HTMLAudioElement | null>(null)
 const playbackTime = ref(0)
 const store = useGameStore()
 const { locale, t } = useI18n()
+const isSongEditor = ref(location.hash === '#/song-editor')
 
 const language = computed({
   get: () => store.language,
@@ -106,10 +108,15 @@ function saveResult(result: { score: number; combo: number }) {
     playedAt: new Date().toISOString(),
   })
 }
+function updateRoute() { isSongEditor.value = location.hash === '#/song-editor' }
+function openSongEditor() { location.hash = '/song-editor' }
+function closeSongEditor() { location.hash = '/' }
+window.addEventListener('hashchange', updateRoute)
 </script>
 
 <template>
-  <main class="app-shell">
+  <SongEditorPage v-if="isSongEditor" @exit="closeSongEditor" />
+  <main v-else class="app-shell">
     <audio ref="backgroundAudio" :src="selectedSong?.audioUrl" preload="auto" @timeupdate="updatePlaybackTime" />
     <header class="topbar">
       <div>
@@ -128,6 +135,7 @@ function saveResult(result: { score: number; combo: number }) {
         <button type="button" class="primary-action" @click="openSongs">{{ t('menu.play') }}</button>
         <button type="button" @click="screen = 'settings'">{{ t('menu.settings') }}</button>
         <button type="button" @click="screen = 'results'">{{ t('menu.results') }}</button>
+        <button type="button" @click="openSongEditor">SONG EDITOR</button>
       </nav>
     </section>
 
